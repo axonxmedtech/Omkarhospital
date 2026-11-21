@@ -1,0 +1,361 @@
+@import "tailwindcss";
+
+/*
+ * "Doctor's letterhead" — forest green ink on cream paper, one clay accent.
+ * Components use semantic names only; change colours here.
+ */
+:root {
+  --paper: #f6f1e7;
+  --paper-deep: #ede5d6;
+  --sheet: #fcfaf5; /* letterhead paper */
+  --ink: #1c2b24;
+  --ink-soft: #56635c;
+  --line: #d9cfbc;
+
+  --forest: #17402f;
+  --forest-deep: #0f2e22;
+  --sage: #dce5dc;
+  --sage-ink: #a9bfaf; /* muted text on forest */
+
+  --clay: #8f4a17; /* accent for text & buttons (AA on paper) */
+  --clay-bright: #b5652a; /* decorative only (rules, marks) */
+  --turmeric: #e3a86b; /* accent on forest backgrounds */
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-sheet: var(--sheet);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-sage: var(--sage);
+  --color-sage-ink: var(--sage-ink);
+  --color-clay: var(--clay);
+  --color-clay-bright: var(--clay-bright);
+  --color-turmeric: var(--turmeric);
+
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-instrument);
+  --font-serif: var(--font-cormorant);
+
+  --animate-rise: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-spin-slow: spin 36s linear infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  --animate-draw: draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.6s both;
+  --animate-float: float 7s ease-in-out infinite;
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes float {
+    50% {
+      transform: translateY(-10px) rotate(-2deg);
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper text-ink font-sans text-[17px] leading-relaxed;
+    overflow-x: clip; /* safety net: decorative motion must never cause sideways scroll */
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-ink font-normal tracking-[-0.02em];
+    font-variation-settings: "SOFT" 0;
+  }
+  :focus-visible {
+    @apply outline-clay outline-2 outline-offset-3;
+  }
+  ::selection {
+    @apply bg-forest text-paper;
+  }
+}
+
+@layer components {
+  /* Paper grain — fixed so it never repaints while scrolling. */
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.38 0 0 0 0 0.25 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Indian-doorway arch frame for photos. */
+  .arch {
+    border-radius: 999px 999px 0.5rem 0.5rem;
+    overflow: hidden;
+  }
+
+  /* Ruled prescription-pad lines. */
+  .ruled {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 2.35rem,
+      var(--line) 2.35rem,
+      var(--line) calc(2.35rem + 1px)
+    );
+  }
+}
+
+/* ── Continuous medical motion ──────────────────────────────── */
+@keyframes ecg-sweep {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: -0.2;
+  }
+}
+.ecg-pulse {
+  stroke-dasharray: 0.16 1.2;
+  animation: ecg-sweep 4.5s linear infinite;
+}
+
+@keyframes iv-swing {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+.iv-swing {
+  transform-box: view-box;
+  transform-origin: 40px 14px;
+  animation: iv-swing 3.6s ease-in-out infinite;
+}
+
+@keyframes drip {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(22px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(26px);
+    opacity: 0;
+  }
+}
+.iv-drip {
+  animation: drip 1.8s ease-in infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-14px) rotate(var(--bob-rotate, 6deg));
+  }
+}
+.bob {
+  animation: bob var(--bob-duration, 6s) ease-in-out infinite;
+  animation-delay: var(--bob-delay, 0s);
+}
+
+/* ── Scroll-driven motion (progressive enhancement) ──────────── */
+@supports (animation-timeline: view()) {
+  @keyframes parallax-up {
+    to {
+      transform: translateY(calc(var(--speed, 1) * -140px));
+    }
+  }
+  .parallax {
+    animation: parallax-up linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 110vh;
+  }
+
+  @keyframes hero-drift {
+    from {
+      transform: scale(1.14) translateY(-3%);
+    }
+    to {
+      transform: scale(1.14) translateY(6%);
+    }
+  }
+  .hero-drift {
+    animation: hero-drift linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+
+  @keyframes draw-path {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  .draw-on-scroll :is(path, circle) {
+    stroke-dasharray: 1;
+    animation: draw-path linear both;
+    animation-timeline: --draw;
+    animation-range: entry 0% cover 55%;
+  }
+  .draw-on-scroll {
+    view-timeline-name: --draw;
+  }
+
+  @keyframes roll-across {
+    from {
+      transform: translateX(-10%);
+    }
+    to {
+      transform: translateX(var(--roll-distance, 70vw));
+    }
+  }
+  @keyframes wheel-spin {
+    to {
+      transform: rotate(1440deg);
+    }
+  }
+  .roll-track {
+    view-timeline-name: --roll;
+  }
+  .roll-across {
+    animation: roll-across linear both;
+    animation-timeline: --roll;
+    animation-range: cover 5% cover 75%;
+  }
+  .roll-across .wheel {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: wheel-spin linear both;
+    animation-timeline: --roll;
+    animation-range: cover 5% cover 75%;
+  }
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(48px);
+    }
+  }
+  .rise-on-scroll {
+    animation: rise-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+
+  @keyframes tilt-in {
+    from {
+      opacity: 0;
+      transform: translateY(90px) rotate(var(--tilt-from, -7deg));
+    }
+  }
+  .tilt-in {
+    animation: tilt-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+  }
+
+  /* Syringe scroll meter: plunger + fill follow page progress */
+  @keyframes syringe-fill {
+    to {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes syringe-push {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(var(--barrel, 300px));
+    }
+  }
+  .syringe-fill {
+    transform-origin: bottom;
+    animation: syringe-fill linear both;
+    animation-timeline: scroll(root);
+  }
+  .syringe-plunger {
+    animation: syringe-push linear both;
+    animation-timeline: scroll(root);
+  }
+
+  /* Automatic hospital doors: section background opens from the centre */
+  @keyframes doors-open {
+    from {
+      clip-path: inset(0 50% 0 50%);
+    }
+  }
+  .doors-open {
+    animation: doors-open linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 85%;
+  }
+
+  /* Small ECG blip beside section numbers draws as the section arrives */
+  .blip-on-scroll {
+    view-timeline-name: --blip;
+  }
+  .blip-on-scroll path {
+    stroke-dasharray: 1;
+    animation: draw-path linear both;
+    animation-timeline: --blip;
+    animation-range: entry 20% entry 100%;
+  }
+
+  @keyframes wordmark-lift {
+    from {
+      transform: translateY(35%);
+    }
+  }
+  .wordmark-lift {
+    animation: wordmark-lift linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 60%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}
