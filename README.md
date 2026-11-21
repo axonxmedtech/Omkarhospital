@@ -51,9 +51,25 @@ public/images/         Static images
 docs/                  Design and planning docs
 ```
 
-## Planned pages
+## Pages
 
-Home · About · Departments (+ detail) · Doctors (+ profile) · Facilities · Appointment · Health Blog · Contact · Emergency info · Careers (optional)
+Home · About · Services (OPD, IPD, Skin, Dental, OT, Delivery & Maternity, Emergency) · Doctor · Contact (appointment request via WhatsApp, map)
+
+Also generated: `/sitemap.xml`, `/robots.txt`, the favicon (`src/app/icon.svg`), the home-screen icon and the link-preview image.
+
+## Deploy
+
+The site is fully static, so any Next.js host works. Vercel is the simplest:
+
+1. Push this repository to GitHub.
+2. On [vercel.com](https://vercel.com), choose **Add New → Project** and import the repository. Vercel detects Next.js and pnpm automatically. Leave the build settings at their defaults.
+3. Under **Settings → Environment Variables**, add `NEXT_PUBLIC_SITE_URL` set to the live address, e.g. `https://omkarhospital.in` (no trailing slash). Until it is set, Vercel's own project URL is used.
+4. Deploy. Every later push to `main` redeploys automatically.
+5. To use your own domain, add it under **Settings → Domains** and follow the DNS steps shown. Then update `NEXT_PUBLIC_SITE_URL` and redeploy.
+
+For any other host: `pnpm install`, then `pnpm build` and `pnpm start` (Node 22 or newer). The server listens on port 3000.
+
+Before going live, check the open items in `docs/design.md` (PIN code, real photos, the doctor's registration number).
 
 ## Conventions
 

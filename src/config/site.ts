@@ -8,7 +8,16 @@ export const siteConfig = {
   city: "Shikrapur",
   description:
     "Omkar Hospital, Shikrapur: open 24 hours for OPD, emergencies, accident cases, surgery, deliveries and indoor admission (IPD), with skin and dental treatment. Dr. Bapusaheb Ingale (MBBS).",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  /**
+   * Public address of the site, used for SEO links, the sitemap and share previews.
+   * Set NEXT_PUBLIC_SITE_URL once the domain is live; on Vercel it falls back to the
+   * project's production URL.
+   */
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000"),
   timeZone: "Asia/Kolkata",
   contact: {
     phone: "+91 98509 14919",
