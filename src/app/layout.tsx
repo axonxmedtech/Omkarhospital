@@ -23,11 +23,11 @@ const cormorant = Cormorant_Garamond({
 });
 const instrument = Instrument_Sans({ variable: "--font-instrument", subsets: ["latin"] });
 
-const title = `${siteConfig.name}, ${siteConfig.city} | 24-Hour Hospital, Emergency & Maternity`;
+const title = `${siteConfig.name} ${siteConfig.city} | 24-Hour Hospital & Emergency`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  title: { default: title, template: `%s | ${siteConfig.name}, ${siteConfig.city}` },
+  title: { default: title, template: `%s | ${siteConfig.name} ${siteConfig.city}` },
   description: siteConfig.description,
   applicationName: siteConfig.name,
   keywords,
@@ -36,12 +36,9 @@ export const metadata: Metadata = {
   creator: siteConfig.name,
   publisher: siteConfig.name,
   formatDetection: { telephone: true, address: true, email: true },
+  // Indexing is the default; this only allows large image previews and full snippets.
   robots: {
-    index: true,
-    follow: true,
     googleBot: {
-      index: true,
-      follow: true,
       "max-image-preview": "large",
       "max-snippet": -1,
       "max-video-preview": -1,

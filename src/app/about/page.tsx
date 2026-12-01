@@ -12,8 +12,8 @@ import { DoctorMonogram } from "@/components/sections/doctor-card";
 import { CtaBand } from "@/components/sections/cta-band";
 
 export const metadata: Metadata = pageMetadata({
-  title: "About Omkar Hospital",
-  description: `About ${siteConfig.name}, ${siteConfig.city}: a 24-hour hospital for OPD, emergencies, admission, surgery, deliveries, skin and dental care, led by Dr. Bapusaheb Ingale (MBBS).`,
+  title: "About Omkar Hospital, Shikrapur | 24-Hour Hospital",
+  description: `About ${siteConfig.name}, ${siteConfig.city}: a 24-hour hospital for OPD, emergencies, admission, surgery, deliveries, skin and dental care.`,
   path: "/about",
 });
 

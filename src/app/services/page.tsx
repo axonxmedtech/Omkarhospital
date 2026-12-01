@@ -10,8 +10,8 @@ import { Container, PageHeader } from "@/components/ui/section";
 import { CtaBand } from "@/components/sections/cta-band";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Services in Shikrapur: OPD, Emergency, Delivery, Skin & Dental",
-  description: `24-hour OPD and emergency care, IPD admission, OT surgeries, deliveries, skin treatment (acne, psoriasis) and dental care (implants, RCT, braces) at ${siteConfig.name}, ${siteConfig.city}.`,
+  title: "OPD, Delivery, Skin & Dental in Shikrapur | Omkar Hospital",
+  description: `24-hour OPD and emergency care, admission, surgery, deliveries, skin treatment and dental care (implants, RCT, braces) at ${siteConfig.name}, ${siteConfig.city}.`,
   path: "/services",
 });
 
@@ -26,7 +26,7 @@ export default function ServicesPage() {
             Our <em className="text-forest">services</em>
           </>
         }
-        intro="OPD, admission, skin and dental care, surgery in our own OT, deliveries, and emergency care around the clock."
+        intro="Everything we offer at Omkar Hospital, Shikrapur: OPD, admission, skin and dental care, surgery in our own OT, deliveries, and emergency care around the clock."
       />
 
       {services.map((s, i) => (

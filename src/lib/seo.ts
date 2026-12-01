@@ -67,7 +67,8 @@ export function pageMetadata({
   path: string;
 }): Metadata {
   return {
-    title,
+    // Written in full per page, so the layout's "| Omkar Hospital…" suffix isn't added twice.
+    title: { absolute: title },
     description,
     alternates: { canonical: path },
     openGraph: { ...baseOpenGraph, title, description, url: path },

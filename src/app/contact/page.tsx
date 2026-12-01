@@ -7,8 +7,8 @@ import { ContactDetails, NoticeBoard } from "@/components/sections/visit-info";
 import { AppointmentForm } from "@/components/sections/appointment-form";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact, Directions & Appointment",
-  description: `Address, phone, WhatsApp and directions for ${siteConfig.name}, near Water Tank, Karanje Nagar, ${siteConfig.city}. Open 24 hours. Book an appointment online.`,
+  title: "Contact & Directions | Omkar Hospital Shikrapur",
+  description: `Phone, WhatsApp, address and directions for ${siteConfig.name}, near Water Tank, Karanje Nagar, ${siteConfig.city}. Open 24 hours.`,
   path: "/contact",
 });
 
@@ -31,7 +31,7 @@ export default function ContactPage() {
         <Container className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <div className="space-y-12">
             <ContactDetails />
-            <NoticeBoard />
+            <NoticeBoard headingLevel="h2" />
           </div>
 
           <div

@@ -3,11 +3,19 @@ import { cn } from "@/lib/utils";
 import { OpdStatus } from "@/components/ui/opd-status";
 
 /** Dark green notice board: round-the-clock timings, wards and facilities. */
-export function NoticeBoard({ className }: { className?: string }) {
+export function NoticeBoard({
+  className,
+  headingLevel = "h3",
+}: {
+  className?: string;
+  /** h2 where the board sits directly under the page title. */
+  headingLevel?: "h2" | "h3";
+}) {
+  const Heading = headingLevel;
   return (
     <div className={cn("bg-forest text-paper relative p-8 sm:p-10", className)}>
       <div className="border-paper/15 flex flex-wrap items-center justify-between gap-4 border-b pb-5">
-        <h3 className="text-paper text-2xl">Timings</h3>
+        <Heading className="text-paper text-2xl">Timings</Heading>
         <OpdStatus tone="forest" short />
       </div>
       <dl className="divide-paper/15 divide-y">
@@ -31,19 +39,35 @@ export function NoticeBoard({ className }: { className?: string }) {
         ))}
       </dl>
       <div className="border-paper/15 grid gap-6 border-t pt-6 sm:grid-cols-2">
-        <BoardList title="Wards" items={siteConfig.wards} />
-        <BoardList title="Facilities" items={siteConfig.facilities} />
+        <BoardList
+          title="Wards"
+          items={siteConfig.wards}
+          level={headingLevel === "h2" ? "h3" : "h4"}
+        />
+        <BoardList
+          title="Facilities"
+          items={siteConfig.facilities}
+          level={headingLevel === "h2" ? "h3" : "h4"}
+        />
       </div>
     </div>
   );
 }
 
-function BoardList({ title, items }: { title: string; items: readonly string[] }) {
+function BoardList({
+  title,
+  items,
+  level: Heading,
+}: {
+  title: string;
+  items: readonly string[];
+  level: "h3" | "h4";
+}) {
   return (
     <div>
-      <h4 className="text-sage-ink font-sans text-xs font-semibold tracking-[0.18em] uppercase">
+      <Heading className="text-sage-ink font-sans text-xs font-semibold tracking-[0.18em] uppercase">
         {title}
-      </h4>
+      </Heading>
       <ul className="mt-3 space-y-1.5 text-[15px]">
         {items.map((i) => (
           <li key={i} className="flex items-center gap-2.5">

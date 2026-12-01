@@ -10,8 +10,8 @@ import { NoticeBoard } from "@/components/sections/visit-info";
 import { CtaBand } from "@/components/sections/cta-band";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Dr. Bapusaheb Ingale (MBBS), Doctor in Shikrapur",
-  description: `${doctor.name} (${doctor.qualification}), ${doctor.experienceYears} years of experience at ${siteConfig.name}, ${siteConfig.city}: general practice, accident and emergency care, maternity, surgery and skin treatment.`,
+  title: "Dr. Bapusaheb Ingale (MBBS) | Omkar Hospital Shikrapur",
+  description: `${doctor.name} (${doctor.qualification}), ${doctor.experienceYears} years of experience in general practice, emergencies, maternity, surgery and skin care in ${siteConfig.city}.`,
   path: "/doctors",
 });
 
@@ -41,7 +41,7 @@ export default function DoctorsPage() {
             className="tilt-in scroll-mt-32"
             style={{ "--tilt-from": "-8deg" } as CSSProperties}
           >
-            <DoctorLetterhead doctor={doctor} tilt={-1.2} />
+            <DoctorLetterhead doctor={doctor} tilt={-1.2} headingLevel="h2" />
           </div>
           <DoctorMargin doctor={doctor} className="rise-on-scroll" />
         </Container>

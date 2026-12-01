@@ -25,11 +25,15 @@ export function DoctorLetterhead({
   doctor,
   tilt = 0,
   className,
+  headingLevel = "h3",
 }: {
   doctor: Doctor;
   tilt?: number;
   className?: string;
+  /** Heading level for the doctor's name; h2 where it sits directly under the page title. */
+  headingLevel?: "h2" | "h3";
 }) {
+  const Heading = headingLevel;
   return (
     <article
       style={{ rotate: `${tilt}deg` }}
@@ -41,7 +45,7 @@ export function DoctorLetterhead({
       {/* Letterhead */}
       <header className="border-forest flex items-start justify-between gap-6 border-b-4 border-double pb-6">
         <div>
-          <h3 className="text-3xl leading-tight sm:text-4xl">{doctor.name}</h3>
+          <Heading className="text-3xl leading-tight sm:text-4xl">{doctor.name}</Heading>
           <p className="text-clay mt-1 font-semibold tracking-wide">
             {doctor.qualification} <span className="text-line">/</span> {doctor.role}
           </p>

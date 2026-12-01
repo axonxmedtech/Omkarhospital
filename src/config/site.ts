@@ -7,7 +7,7 @@ export const siteConfig = {
   name: "Omkar Hospital",
   city: "Shikrapur",
   description:
-    "Omkar Hospital, Shikrapur: open 24 hours for OPD, emergencies, accident cases, surgery, deliveries and indoor admission (IPD), with skin and dental treatment. Dr. Bapusaheb Ingale (MBBS).",
+    "24-hour hospital in Shikrapur for OPD, emergencies, accidents, surgery, deliveries and admission, with skin and dental care. Dr. Bapusaheb Ingale (MBBS).",
   /**
    * Public address of the site, used for SEO links, the sitemap and share previews.
    * Set NEXT_PUBLIC_SITE_URL once the domain is live; on Vercel it falls back to the
