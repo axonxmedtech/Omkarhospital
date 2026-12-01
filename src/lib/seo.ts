@@ -46,10 +46,10 @@ export const baseOpenGraph = {
   siteName: siteConfig.name,
   images: [
     {
-      url: "/opengraph-image",
+      url: "/opengraph-image.jpg",
       width: 1200,
       height: 630,
-      alt: `${siteConfig.name}, ${siteConfig.city}. Open 24×7.`,
+      alt: `${siteConfig.name}, ${siteConfig.city}. Open 24×7 for OPD, emergency and admission.`,
     },
   ],
 } satisfies Metadata["openGraph"];
