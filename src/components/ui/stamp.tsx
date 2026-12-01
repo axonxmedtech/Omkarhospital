@@ -11,8 +11,12 @@ export function Stamp({ className, spin = true }: { className?: string; spin?: b
         </defs>
         <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" strokeWidth="2" />
         <circle cx="100" cy="100" r="56" fill="none" stroke="currentColor" strokeWidth="1.5" />
-        <text fill="currentColor" fontSize="17" letterSpacing="3.2" fontWeight="600">
-          <textPath href="#stamp-circle">{text}</textPath>
+        <text fill="currentColor" fontSize="16" fontWeight="600">
+          {/* Stretch the spacing so the text fills the circle (circle is 2π × 74 ≈ 465) and
+              the end never runs into the start. */}
+          <textPath href="#stamp-circle" textLength="452" lengthAdjust="spacing">
+            {text}
+          </textPath>
         </text>
       </svg>
       <span className="font-display absolute inset-0 grid place-items-center text-5xl italic">

@@ -88,7 +88,7 @@ export default function ServicesPage() {
                   </h3>
                   <ul className="ruled mt-2 leading-[2.4rem]">
                     {s.includes.map((item) => (
-                      <li key={item} className="font-display text-lg italic">
+                      <li key={item} className="font-display text-lg/[2.4rem] italic">
                         {item}
                       </li>
                     ))}

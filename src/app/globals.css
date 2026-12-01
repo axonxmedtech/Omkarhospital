@@ -124,10 +124,10 @@
     background-image: repeating-linear-gradient(
       to bottom,
       transparent 0,
-      transparent 2.35rem,
-      var(--line) 2.35rem,
-      var(--line) calc(2.35rem + 1px)
-    );
+      transparent calc(2.4rem - 1px),
+      var(--line) calc(2.4rem - 1px),
+      var(--line) 2.4rem
+    ); /* period must equal the list's line-height (leading-[2.4rem]) */
   }
 }
 

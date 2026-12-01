@@ -60,7 +60,7 @@ export function DoctorLetterhead({
         </span>
         <ul className="ruled flex-1 leading-[2.4rem]" aria-label={`${doctor.name} treats`}>
           {doctor.treats.map((t) => (
-            <li key={t} className="font-display text-lg italic">
+            <li key={t} className="font-display text-lg/[2.4rem] italic">
               {t}
             </li>
           ))}

@@ -7,7 +7,7 @@ import {
   RollingBed,
   Stethoscope,
 } from "@/components/ui/medical-art";
-import heroImage from "@/assets/images/hospital-ward.jpg";
+import heroImage from "@/assets/images/hospital-front.jpg";
 import aboutImage from "@/assets/images/caring-hands.jpg";
 import { siteConfig, telHref } from "@/config/site";
 import { doctor } from "@/content/doctors";
@@ -26,7 +26,7 @@ const facts = [
   { k: "24×7", v: "OPD, emergency & admission" },
   { k: `${doctor.experienceYears}`, v: "Years of the doctor's experience" },
   { k: "Skin", v: "Skin treatment & procedures" },
-  { k: "Dental", v: "Dental treatment" },
+  { k: "Dental", v: "Implants, RCT, braces & more" },
 ];
 
 // 2 columns on phones, 4 in a row from `sm`; dividers only between neighbours.
@@ -115,10 +115,10 @@ export default function HomePage() {
             <Blob className="animate-float absolute -top-16 -right-6 -z-10 size-[85%] translate-x-1/4 text-[#EBC48F] sm:-right-10" />
             <Sparkle className="text-clay-bright absolute top-6 -left-8 size-7" />
             <Sparkle className="text-forest absolute top-1/3 -right-6 size-4" />
-            <div className="arch border-ink relative aspect-[4/5] border-[1.5px]">
+            <div className="arch border-ink relative aspect-[1280/1169] border-[1.5px]">
               <Image
                 src={heroImage}
-                alt="A clean, bright hospital ward with made beds"
+                alt="The front of Omkar Hospital in Shikrapur, with its signboards and the medical store beside the entrance"
                 fill
                 preload
                 placeholder="blur"
@@ -128,7 +128,7 @@ export default function HomePage() {
             </div>
             <Stamp className="bg-paper text-clay absolute -bottom-10 -left-6 rounded-full p-2 sm:-left-12" />
             <figcaption className="text-ink-soft mt-4 pl-32 text-right text-sm italic sm:pl-0">
-              General, private and special wards, open day and night.
+              Omkar Hospital, Shikrapur. Open day and night.
             </figcaption>
           </figure>
         </Container>
