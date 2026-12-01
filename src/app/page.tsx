@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import type { Metadata } from "next";
 import Image from "next/image";
 import {
   EcgLine,
@@ -21,6 +22,10 @@ import { Blob, Circled, Sparkle } from "@/components/ui/hand-drawn";
 import { DoctorLetterhead, DoctorMargin } from "@/components/sections/doctor-card";
 import { ContactDetails, NoticeBoard } from "@/components/sections/visit-info";
 import { CtaBand } from "@/components/sections/cta-band";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const facts = [
   { k: "24×7", v: "OPD, emergency & admission" },

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { breadcrumb, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
 import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { numerals, services } from "@/content/services";
@@ -7,14 +9,16 @@ import { Arrow, ButtonLink } from "@/components/ui/button";
 import { Container, PageHeader } from "@/components/ui/section";
 import { CtaBand } from "@/components/sections/cta-band";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description: `24-hour OPD and emergency care, IPD admission, OT surgeries, deliveries, skin and dental care at ${siteConfig.name}, ${siteConfig.city}.`,
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Services in Shikrapur: OPD, Emergency, Delivery, Skin & Dental",
+  description: `24-hour OPD and emergency care, IPD admission, OT surgeries, deliveries, skin treatment (acne, psoriasis) and dental care (implants, RCT, braces) at ${siteConfig.name}, ${siteConfig.city}.`,
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd data={breadcrumb("Services", "/services")} />
       <PageHeader
         index="02"
         title={

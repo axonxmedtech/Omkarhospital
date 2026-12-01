@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
+import { breadcrumb, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
 import { siteConfig } from "@/config/site";
 import { Container, PageHeader } from "@/components/ui/section";
 import { ContactDetails, NoticeBoard } from "@/components/sections/visit-info";
 import { AppointmentForm } from "@/components/sections/appointment-form";
 
-export const metadata: Metadata = {
-  title: "Contact & Appointment",
-  description: `Address, phone, WhatsApp and appointment requests for ${siteConfig.name}, ${siteConfig.city}. Open 24 hours.`,
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Contact, Directions & Appointment",
+  description: `Address, phone, WhatsApp and directions for ${siteConfig.name}, near Water Tank, Karanje Nagar, ${siteConfig.city}. Open 24 hours. Book an appointment online.`,
+  path: "/contact",
+});
 
 export default function ContactPage() {
   const { mapQuery } = siteConfig.contact;
   return (
     <>
+      <JsonLd data={breadcrumb("Contact & Appointment", "/contact")} />
       <PageHeader
         index="04"
         title={

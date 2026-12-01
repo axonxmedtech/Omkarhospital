@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { breadcrumb, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
 import Image from "next/image";
 import Link from "next/link";
 import roomImage from "@/assets/images/examination-room.jpg";
@@ -9,10 +11,11 @@ import { ServicesList } from "@/components/sections/services-list";
 import { DoctorMonogram } from "@/components/sections/doctor-card";
 import { CtaBand } from "@/components/sections/cta-band";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: `About ${siteConfig.name}, ${siteConfig.city}: a 24-hour hospital for OPD, emergencies, admission and skin care.`,
-};
+export const metadata: Metadata = pageMetadata({
+  title: "About Omkar Hospital",
+  description: `About ${siteConfig.name}, ${siteConfig.city}: a 24-hour hospital for OPD, emergencies, admission, surgery, deliveries, skin and dental care, led by Dr. Bapusaheb Ingale (MBBS).`,
+  path: "/about",
+});
 
 const principles = [
   {
@@ -32,6 +35,7 @@ const principles = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={breadcrumb("About", "/about")} />
       <PageHeader
         index="01"
         title={
